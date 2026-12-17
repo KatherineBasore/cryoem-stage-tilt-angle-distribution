@@ -5,7 +5,7 @@ upstream CryoSPARC extraction job ID from a RELION .star file.
 
 Designed for cryo-EM datasets converted from CryoSPARC to RELION via pyem's
 `csparc2star.py`, where `_rlnImageName` retains the extraction job directory
-(e.g., `000001@J577/extract/...`) corresponding to distinct stage-tilt collections.
+(e.g., `000001@J50/extract/...`) corresponding to distinct stage-tilt collections.
 
 Requirements:
     - Python 3.7+
@@ -14,7 +14,7 @@ Requirements:
 Example Usage:
     python plot_rot_vs_tilt_by_job.py \
         --star run_data.star \
-        --jobs J577:0_deg_tilt J579:10_deg_tilt J581:20_deg_tilt J588:30_deg_tilt J583:40_deg_tilt \
+        --jobs J50:0_deg_tilt J51:10_deg_tilt J52:20_deg_tilt J53:30_deg_tilt J54:40_deg_tilt \
         --output rot_vs_tilt_heatmap.png
 """
 
@@ -24,13 +24,13 @@ from collections import defaultdict
 
 
 def parse_job_mapping(job_args):
-    """Parse CLI strings like 'J577:0_deg_tilt' into an ordered dictionary."""
+    """Parse CLI strings like 'J50:0_deg_tilt' into an ordered dictionary."""
     mapping = {}
     if not job_args:
         return mapping
     for item in job_args:
         if ":" not in item:
-            raise ValueError(f"Invalid --jobs entry '{item}'. Expected format 'JOB_ID:Label' (e.g., J577:0_deg_tilt).")
+            raise ValueError(f"Invalid --jobs entry '{item}'. Expected format 'JOB_ID:Label' (e.g., J50:0_deg_tilt).")
         job_id, label = item.split(":", 1)
         mapping[job_id.strip()] = label.strip()
     return mapping
@@ -177,7 +177,7 @@ def main():
         "--jobs",
         nargs="+",
         default=[],
-        help="Optional mapping of CryoSPARC job IDs to plot titles, e.g., J577:0_deg_tilt J579:10_deg_tilt",
+        help="Optional mapping of CryoSPARC job IDs to plot titles, e.g., J50:0_deg_tilt J51:10_deg_tilt",
     )
     parser.add_argument(
         "-o",
