@@ -73,11 +73,8 @@ Saved 2D Rot vs. Tilt heatmaps to rot_vs_tilt_heatmap.png
 
 ### Heatmap Figure
 
-Once you upload a sample output image (e.g., `example_heatmap.png`) to your repository, replace this code block with `![Example Rot vs. Tilt Heatmap](example_heatmap.png)` to display it:
-
-```markdown
 ![Example Rot vs. Tilt Heatmap](example_heatmap.png)
-```
+
 
 ---
 
